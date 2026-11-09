@@ -7,11 +7,12 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 ### Added
 - Add `IAPNotificationInGracePeriod` and `IAPNotificationOnHold` subscription notification types.
 
+### Changed
+- Use buf to generate protocol buffer sources, replacing protoc and go generate.
+
 ### Fixed
 - Support multiple subscriptions in the IAP provider subscription validation reply.
 - Fix the `GoogleSubscriptionRecovered` string value to return `RECOVERED`.
-### Changed
-- Use buf to generate protocol buffer sources, replacing protoc and go generate.
 
 ## [1.49.0] - 2026-11-03
 ### Added

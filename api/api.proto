@@ -170,7 +170,7 @@ message AddFriendsRequest {
   // The account username of a user.
   repeated string usernames = 2;
   // Optional metadata to add to friends.
-  string metadata = 3;
+  optional string metadata = 3;
 }
 
 // Add users to a group.
@@ -358,11 +358,11 @@ message ChannelMessageList {
   // A list of messages.
   repeated ChannelMessage messages = 1;
   // The cursor to send when retrieving the next page, if any.
-  string next_cursor = 2;
+  optional string next_cursor = 2;
   // The cursor to send when retrieving the previous page, if any.
-  string prev_cursor = 3;
+  optional string prev_cursor = 3;
   // Cacheable cursor to list newer messages. Durable and designed to be stored, unlike next/prev cursors.
-  string cacheable_cursor = 4;
+  optional string cacheable_cursor = 4;
 }
 
 // Create a group with the current user as owner.
@@ -470,7 +470,7 @@ message FriendList {
   // The Friend objects.
   repeated Friend friends = 1;
   // Cursor for the next page of results, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // A List of friends of friends
@@ -485,7 +485,7 @@ message FriendsOfFriendsList {
   // User friends of friends.
   repeated FriendOfFriend friends_of_friends = 1;
   // Cursor for the next page of results, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // Fetch a batch of zero or more users from the server.
@@ -537,7 +537,7 @@ message GroupList {
   // One or more groups.
   repeated Group groups = 1;
   // A cursor used to get the next page.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // A list of users belonging to a group, along with their role.
@@ -565,7 +565,7 @@ message GroupUserList {
   // User-role pairs for a group.
   repeated GroupUser group_users = 1;
   // Cursor for the next page of results, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // Import Facebook friends into the current user's account.
@@ -629,7 +629,7 @@ message LeaderboardList {
   // The list of leaderboards returned.
   repeated Leaderboard leaderboards = 1;
   // A pagination cursor (optional).
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // Represents a complete leaderboard record with all scores and associated metadata.
@@ -643,7 +643,7 @@ message LeaderboardRecord {
   // The score value.
   int64 score = 4;
   // An optional subscore value.
-  int64 subscore = 5;
+  optional int64 subscore = 5;
   // The number of submissions to this score record.
   int32 num_score = 6;
   // Metadata.
@@ -667,9 +667,9 @@ message LeaderboardRecordList {
   // A batched set of leaderboard records belonging to specified owners.
   repeated LeaderboardRecord owner_records = 2;
   // The cursor to send when retrieving the next page, if any.
-  string next_cursor = 3;
+  optional string next_cursor = 3;
   // The cursor to send when retrieving the previous page, if any.
-  string prev_cursor = 4;
+  optional string prev_cursor = 4;
   // The total number of ranks available.
   int64 rank_count = 5;
 }
@@ -723,7 +723,7 @@ message ListChannelMessagesRequest {
   // True if listing should be older messages to newer, false if reverse.
   google.protobuf.BoolValue forward = 3;
   // A pagination cursor, if any.
-  string cursor = 4;
+  optional string cursor = 4;
 }
 
 // List friends for a user.
@@ -733,14 +733,14 @@ message ListFriendsRequest {
   // The friend state to list.
   google.protobuf.Int32Value state = 2;
   // An optional next page cursor.
-  string cursor = 3;
+  optional string cursor = 3;
 }
 
 message ListFriendsOfFriendsRequest {
   // Max number of records to return. Between 1 and 100.
   google.protobuf.Int32Value limit = 1;
   // An optional next page cursor.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // List groups based on given filters.
@@ -748,7 +748,7 @@ message ListGroupsRequest {
   // List groups that contain this value in their names.
   string name = 1;
   // Optional pagination cursor.
-  string cursor = 2;
+  optional string cursor = 2;
   // Max number of groups to return. Between 1 and 100.
   google.protobuf.Int32Value limit = 3;
   // Language tag filter
@@ -768,7 +768,7 @@ message ListGroupUsersRequest {
   // The group user state to list.
   google.protobuf.Int32Value state = 3;
   // An optional next page cursor.
-  string cursor = 4;
+  optional string cursor = 4;
 }
 
 // List leaerboard records from a given leaderboard around the owner.
@@ -782,7 +782,7 @@ message ListLeaderboardRecordsAroundOwnerRequest {
   // Expiry in seconds (since epoch) to begin fetching records from.
   google.protobuf.Int64Value expiry = 4;
   // A next or previous page cursor.
-  string cursor = 5;
+  optional string cursor = 5;
 }
 
 // List leaderboard records from a given leaderboard.
@@ -794,7 +794,7 @@ message ListLeaderboardRecordsRequest {
   // Max number of records to return. Between 1 and 100.
   google.protobuf.Int32Value limit = 3;
   // A next or previous page cursor.
-  string cursor = 4;
+  optional string cursor = 4;
   // Expiry in seconds (since epoch) to begin fetching records from. Optional. 0 means from current time.
   google.protobuf.Int64Value expiry = 5;
 }
@@ -820,7 +820,7 @@ message ListNotificationsRequest {
   // The number of notifications to get. Between 1 and 100.
   google.protobuf.Int32Value limit = 1;
   // A cursor to page through notifications. May be cached by clients to get from point in time forwards.
-  string cacheable_cursor = 2; // value from NotificationList.cacheable_cursor.
+  optional string cacheable_cursor = 2; // value from NotificationList.cacheable_cursor.
 }
 
 // List publicly readable storage objects in a given collection.
@@ -832,7 +832,7 @@ message ListStorageObjectsRequest {
   // The number of storage objects to list. Between 1 and 100.
   google.protobuf.Int32Value limit = 3;
   // The cursor to page through results from.
-  string cursor = 4; // value from StorageObjectList.cursor.
+  optional string cursor = 4; // value from StorageObjectList.cursor.
 }
 
 // List user subscriptions.
@@ -840,7 +840,7 @@ message ListSubscriptionsRequest {
   // Max number of results per page
   google.protobuf.Int32Value limit = 1;
   // Cursor to retrieve a page of records from
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // List tournament records from a given tournament around the owner.
@@ -854,7 +854,7 @@ message ListTournamentRecordsAroundOwnerRequest {
   // Expiry in seconds (since epoch) to begin fetching records from.
   google.protobuf.Int64Value expiry = 4;
   // A next or previous page cursor.
-  string cursor = 5;
+  optional string cursor = 5;
 }
 
 // List tournament records from a given tournament.
@@ -866,7 +866,7 @@ message ListTournamentRecordsRequest {
   // Max number of records to return. Between 1 and 100.
   google.protobuf.Int32Value limit = 3;
   // A next or previous page cursor.
-  string cursor = 4;
+  optional string cursor = 4;
   // Expiry in seconds (since epoch) to begin fetching records from.
   google.protobuf.Int64Value expiry = 5;
 }
@@ -884,7 +884,7 @@ message ListTournamentsRequest {
   // Max number of records to return. Between 1 and 100.
   google.protobuf.Int32Value limit = 6;
   // A next page cursor for listings (optional).
-  string cursor = 8;
+  optional string cursor = 8;
 }
 
 // List the groups a user is part of, and their relationship to each.
@@ -896,7 +896,7 @@ message ListUserGroupsRequest {
   // The user group state to list.
   google.protobuf.Int32Value state = 3;
   // An optional next page cursor.
-  string cursor = 4;
+  optional string cursor = 4;
 }
 
 // Represents a realtime match.
@@ -957,7 +957,7 @@ message NotificationList {
   // Collection of notifications.
   repeated Notification notifications = 1;
   // Use this cursor to paginate notifications. Cache this to catch up to new notifications.
-  string cacheable_cursor = 2;
+  optional string cacheable_cursor = 2;
 }
 
 // Promote a set of users in a group to the next role up.
@@ -1067,7 +1067,7 @@ message StorageObjectList {
   // The list of storage objects.
   repeated StorageObject objects = 1;
   // The cursor for the next page of results, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // A tournament on the server.
@@ -1121,7 +1121,7 @@ message TournamentList {
   // The list of tournaments returned.
   repeated Tournament tournaments = 1;
   // A pagination cursor (optional).
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // A set of tournament records which may be part of a tournament records page or a batch of individual records.
@@ -1131,9 +1131,9 @@ message TournamentRecordList {
   // A batched set of tournament records belonging to specified owners.
   repeated LeaderboardRecord owner_records = 2;
   // The cursor to send when retireving the next page (optional).
-  string next_cursor = 3;
+  optional string next_cursor = 3;
   // The cursor to send when retrieving the previous page (optional).
-  string prev_cursor = 4;
+  optional string prev_cursor = 4;
   // The total number of ranks available.
   int64 rank_count = 5;
 }
@@ -1235,7 +1235,7 @@ message UserGroupList {
   // Group-role pairs for a user.
   repeated UserGroup user_groups = 1;
   // Cursor for the next page of results, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }
 
 // A collection of zero or more users.
@@ -1432,9 +1432,9 @@ message PurchaseList {
   // Stored validated purchases.
   repeated ValidatedPurchase validated_purchases = 1;
   // The cursor to send when retrieving the next page, if any.
-  string cursor = 2;
+  optional string cursor = 2;
   // The cursor to send when retrieving the previous page, if any.
-  string prev_cursor = 3;
+  optional string prev_cursor = 3;
 }
 
 // A list of validated subscriptions stored by Nakama.
@@ -1442,9 +1442,9 @@ message SubscriptionList {
   // Stored validated subscriptions.
   repeated ValidatedSubscription validated_subscriptions = 1;
   // The cursor to send when retrieving the next page, if any.
-  string cursor = 2;
+  optional string cursor = 2;
   // The cursor to send when retrieving the previous page, if any.
-  string prev_cursor = 3;
+  optional string prev_cursor = 3;
 }
 
 // A request to submit a score to a leaderboard.
@@ -1454,9 +1454,9 @@ message WriteLeaderboardRecordRequest {
     // The score value to submit.
     int64 score = 1;
     // An optional secondary value.
-    int64 subscore = 2;
+    optional int64 subscore = 2;
     // Optional record metadata.
-    string metadata = 3;
+    optional string metadata = 3;
     // Operator override.
     Operator operator = 4;
   }
@@ -1496,9 +1496,9 @@ message WriteTournamentRecordRequest {
     // The score value to submit.
     int64 score = 1;
     // An optional secondary value.
-    int64 subscore = 2;
+    optional int64 subscore = 2;
     // A JSON object of additional properties (optional).
-    string metadata = 3;
+    optional string metadata = 3;
     // Operator override.
     Operator operator = 4;
   }
@@ -1554,5 +1554,5 @@ message PartyList {
   // A number of parties corresponding to a list operation.
   repeated Party parties = 1;
   // A cursor to send when retrieving the next page, if any.
-  string cursor = 2;
+  optional string cursor = 2;
 }

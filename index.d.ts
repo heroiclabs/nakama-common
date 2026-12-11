@@ -3333,6 +3333,16 @@ declare namespace nkruntime {
         provider?: string
     }
 
+    export interface PurchaseStoreInput {
+        userId: string
+        transactionId: string
+        productId: string
+        store: ValidatedPurchaseStore | string | number
+        purchaseTime: number
+        refundTime?: number
+        environment?: ValidatedPurchaseEnvironment
+    }
+
     export interface ValidatedSubscription {
         userId: string
         productId: string
@@ -5213,6 +5223,16 @@ declare namespace nkruntime {
          * @throws {TypeError, GoError}
          */
         purchaseGetByTransactionId(transactionID: string): ValidatedPurchase
+
+        /**
+         * Store a batch of purchases without validating them against their store, for purchases validated by other means.
+         * The batch is stored in a single operation, and an invalid purchase fails the whole batch.
+         *
+         * @param purchases - The purchases to store, with unique transaction IDs.
+         * @returns The stored purchases, in input order. A purchase whose transaction ID was already stored is returned as stored with seenBefore set, only its refund time is updated.
+         * @throws {TypeError, GoError}
+         */
+        purchasesStore(purchases: PurchaseStoreInput[]): ValidatedPurchase[]
 
         /**
          * List validated and stored purchases.

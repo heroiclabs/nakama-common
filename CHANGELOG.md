@@ -6,6 +6,7 @@ The format is based on [keep a changelog](http://keepachangelog.com) and this pr
 ## [Unreleased]
 ### Added
 - Add `IAPNotificationInGracePeriod` and `IAPNotificationOnHold` subscription notification types.
+- New runtime function to store a batch of purchases without validating them against their store.
 
 ### Changed
 - Use buf to generate protocol buffer sources, replacing protoc and go generate.

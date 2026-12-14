@@ -4,12 +4,15 @@ All notable changes to this project are documented below.
 The format is based on [keep a changelog](http://keepachangelog.com) and this project uses [semantic versioning](http://semver.org).
 
 ## [Unreleased]
+
+## [1.50.0] - 2026-12-14
 ### Added
 - Add `IAPNotificationInGracePeriod` and `IAPNotificationOnHold` subscription notification types.
 - New runtime function to store a batch of purchases without validating them against their store.
 
 ### Changed
 - Use buf to generate protocol buffer sources, replacing protoc and go generate.
+- Update to Go toolchain 1.27.5.
 
 ### Fixed
 - Support multiple subscriptions in the IAP provider subscription validation reply.
